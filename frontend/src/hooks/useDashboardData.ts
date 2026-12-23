@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import type { ProviderData } from "@/lib/types";
+import { useToast } from "@/components/layout/ToastProvider";
 import { useRealtimeEvents } from "./useRealtimeEvents";
 
 interface Options {
@@ -18,6 +19,7 @@ export function useDashboardData(options: Options = {}) {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const toast = useToast();
 
   const activeService = options.fixedService || service;
 
@@ -45,7 +47,12 @@ export function useDashboardData(options: Options = {}) {
     refresh();
   }, [refresh]);
 
-  const liveConnected = useRealtimeEvents(refresh);
+  const onLiveEvent = useCallback(() => {
+    refresh();
+    toast("Dashboard updated live", "success");
+  }, [refresh, toast]);
+
+  const liveConnected = useRealtimeEvents(onLiveEvent);
 
   return {
     providers,

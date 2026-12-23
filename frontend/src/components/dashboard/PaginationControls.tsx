@@ -13,14 +13,14 @@ export function PaginationControls({ page, totalPages, onPageChange }: Props) {
         <button
           disabled={page <= 1}
           onClick={() => onPageChange(page - 1)}
-          className="rounded border border-slate-300 px-2.5 py-1 hover:bg-slate-50 disabled:opacity-40"
+          className="btn-tactile rounded-lg border border-slate-200 bg-white px-3 py-1 font-medium hover:bg-slate-50 disabled:opacity-40"
         >
           Prev
         </button>
         <button
           disabled={page >= totalPages}
           onClick={() => onPageChange(page + 1)}
-          className="rounded border border-slate-300 px-2.5 py-1 hover:bg-slate-50 disabled:opacity-40"
+          className="btn-tactile rounded-lg border border-slate-200 bg-white px-3 py-1 font-medium hover:bg-slate-50 disabled:opacity-40"
         >
           Next
         </button>

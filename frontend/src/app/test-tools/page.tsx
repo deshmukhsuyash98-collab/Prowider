@@ -15,9 +15,11 @@ export default function TestToolsPage() {
   const locked = !t.verified;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 pt-2">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Testing & Recovery Panel</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+          Testing and <span className="chai-highlight">recovery panel</span>
+        </h1>
         <p className="text-sm text-slate-600">Test concurrent leads, webhook signatures, duplicate events, and retries.</p>
       </div>
       <AdminAuthBar adminKey={t.adminKey} verified={t.verified} onChange={t.setAdminKey} onVerify={t.verifyKey} />

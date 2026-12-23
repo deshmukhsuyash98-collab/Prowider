@@ -2,34 +2,38 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Send, Wrench, Zap } from "lucide-react";
+import { Home, LayoutDashboard, Send, Wrench } from "lucide-react";
+import { ThemeSwitcher } from "./ThemeSwitcher";
 
 const LINKS = [
-  { href: "/request-service", label: "Request Service", icon: Send },
-  { href: "/dashboard", label: "Provider Dashboard", icon: LayoutDashboard },
-  { href: "/test-tools", label: "Test Tools", icon: Wrench },
+  { href: "/", label: "Home", icon: Home },
+  { href: "/request-service", label: "Request service", icon: Send },
+  { href: "/dashboard", label: "Provider dashboard", icon: LayoutDashboard },
+  { href: "/test-tools", label: "Test tools", icon: Wrench },
 ];
 
 export function Navbar() {
   const pathname = usePathname();
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-md shadow-xs">
-      <div className="mx-auto flex h-15 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2.5 font-bold text-slate-900">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-sm">
-            <Zap className="h-4 w-4" />
-          </span>
-          <span className="tracking-tight">Prowider</span>
+    <header className="chai-header sticky top-0 z-30 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 sm:px-12">
+        <Link href="/" className="group flex items-center gap-2.5 font-onest font-semibold text-slate-900">
+          <img
+            src="/logo.png"
+            alt="Prowider logo"
+            className="h-8 w-8 rounded-lg transition-transform duration-200 group-hover:scale-105"
+          />
+          <span className="text-base tracking-tight">Prowider</span>
         </Link>
-        <nav className="flex items-center gap-1 sm:gap-2">
+        <nav className="flex items-center gap-1.5">
           {LINKS.map(({ href, label, icon: Icon }) => {
             const active = pathname === href || (href === "/dashboard" && pathname.startsWith("/dashboard"));
             return (
               <Link
                 key={href}
                 href={href}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition ${
-                  active ? "bg-indigo-600 text-white shadow-xs" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                className={`btn-tactile inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ${
+                  active ? "chai-nav-active" : "text-slate-600 hover:text-orange-500"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -37,6 +41,7 @@ export function Navbar() {
               </Link>
             );
           })}
+          <ThemeSwitcher />
         </nav>
       </div>
     </header>

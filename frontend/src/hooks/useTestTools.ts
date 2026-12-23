@@ -44,6 +44,11 @@ export function useTestTools() {
   useRealtimeEvents(refreshAll);
 
   const verifyKey = async () => {
+    if (verified) {
+      setVerified(false);
+      addLog("Admin test panel locked.");
+      return;
+    }
     try {
       await api.adminRequest("/api/test-tools/verify-key", adminKey);
       setVerified(true);

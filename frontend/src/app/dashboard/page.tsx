@@ -5,6 +5,7 @@ import { DashboardHeader } from "@/components/dashboard/DashboardHeader";
 import { DashboardFilters } from "@/components/dashboard/DashboardFilters";
 import { ProviderGrid } from "@/components/dashboard/ProviderGrid";
 import { DashboardSkeleton } from "@/components/dashboard/DashboardSkeleton";
+import { StatStrip } from "@/components/dashboard/StatStrip";
 
 export default function DashboardPage() {
   const { providers, search, setSearch, service, setService, setPage, loading, refreshing, error, liveConnected, refresh } =
@@ -18,7 +19,10 @@ export default function DashboardPage() {
       {loading ? (
         <DashboardSkeleton count={4} />
       ) : (
-        <ProviderGrid providers={providers} onPageChange={setPage} />
+        <>
+          <StatStrip providers={providers} />
+          <ProviderGrid providers={providers} onPageChange={setPage} />
+        </>
       )}
     </div>
   );

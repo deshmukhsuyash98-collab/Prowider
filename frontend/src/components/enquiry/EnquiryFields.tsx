@@ -13,7 +13,7 @@ export function EnquiryFields({ values, onChange }: Props) {
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block text-sm font-medium text-slate-700">
           Customer Name
-          <input className={INPUT_CLS} value={values.customerName} onChange={(e) => onChange("customerName", e.target.value)} placeholder="Aarav Sharma" />
+          <input className={INPUT_CLS} value={values.customerName} onChange={(e) => onChange("customerName", e.target.value)} placeholder="Suyash Deshmukh" />
         </label>
         <MobileInput
           countryCode={values.countryCode}

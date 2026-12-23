@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Send } from "lucide-react";
 import { api } from "@/lib/api";
 import { EnquiryFields } from "./EnquiryFields";
 import { EnquiryResult } from "./EnquiryResult";
@@ -38,11 +39,12 @@ export function EnquiryForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <form onSubmit={handleSubmit} className="chai-card space-y-5 p-6 sm:p-7">
       <EnquiryFields values={values} onChange={onChange} />
       <EnquiryResult error={error} result={result} />
-      <button type="submit" disabled={submitting} className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-50">
-        {submitting ? "Submitting & Distributing..." : "Submit Service Enquiry"}
+      <button type="submit" disabled={submitting} className="chai-btn-solid inline-flex w-full items-center justify-center gap-2 px-4 py-3 text-sm disabled:opacity-50">
+        <Send className="h-4 w-4" />
+        {submitting ? "Submitting and distributing..." : "Submit service enquiry"}
       </button>
     </form>
   );

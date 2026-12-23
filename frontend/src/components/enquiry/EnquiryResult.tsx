@@ -8,7 +8,7 @@ interface Props {
 export function EnquiryResult({ error, result }: Props) {
   if (error) {
     return (
-      <div className="flex items-start gap-2.5 rounded-lg border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-800">
+      <div className="animate-pop flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-800">
         <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
         <span>{error}</span>
       </div>
@@ -17,7 +17,7 @@ export function EnquiryResult({ error, result }: Props) {
   if (!result) return null;
 
   return (
-    <div className={`flex items-start gap-2.5 rounded-lg border p-3.5 text-sm ${result.allocated ? "border-emerald-200 bg-emerald-50 text-emerald-900" : "border-amber-200 bg-amber-50 text-amber-900"}`}>
+    <div className={`animate-pop flex items-start gap-2.5 rounded-xl border p-3.5 text-sm ${result.allocated ? "border-emerald-200 bg-emerald-50 text-emerald-900" : "border-amber-200 bg-amber-50 text-amber-900"}`}>
       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
       <div>
         <p className="font-medium">
