@@ -2,6 +2,9 @@
 
 A full-stack lead generation and automated distribution platform built with **Next.js (React + Tailwind CSS)**, **Express.js**, and **MongoDB (Mongoose)**.
 
+- **Live Demo**: https://prowider.netlify.app/
+- **GitHub Repository**: https://github.com/deshmukhsuyash98-collab/Prowider
+
 ---
 
 ## 1. Architecture & Project Structure
@@ -116,6 +119,6 @@ node tests/verifyAll.js
 
 ## 7. Deployment Guide (Live Demo)
 
-1. **Database**: Create a free cluster on **MongoDB Atlas** and copy the connection string (`MONGODB_URI`).
-2. **Backend**: Deploy `backend/` to **Render** or **Railway** with `MONGODB_URI`, `WEBHOOK_SECRET`, `ADMIN_TEST_KEY`, and `FRONTEND_ORIGIN` set.
-3. **Frontend**: Deploy `frontend/` to **Vercel** with both `BACKEND_URL` and `NEXT_PUBLIC_API_URL` set to your deployed Render/Railway backend URL (so `/api/*` rewrites and live SSE `/api/events` connect directly).
+1. **Database**: Create a free M0 cluster on **MongoDB Atlas**, allow `0.0.0.0/0` under Network Access, and copy the `mongodb+srv://...` connection string (`MONGODB_URI`).
+2. **Backend (`backend/`)**: Deploy on **Render** (Free Web Service) with Root Directory `backend`, Build Command `npm install`, Start Command `npm start`, and environment variables `MONGODB_URI`, `WEBHOOK_SECRET`, `ADMIN_TEST_KEY`, and `FRONTEND_ORIGIN` (your Netlify URL).
+3. **Frontend (`frontend/`)**: Deploy on **Netlify** (configured via `frontend/netlify.toml` with `@netlify/plugin-nextjs`) with Base Directory `frontend`, Build Command `npm run build`, Publish Directory `.next`, and both `BACKEND_URL` and `NEXT_PUBLIC_API_URL` set to your Render backend URL.
