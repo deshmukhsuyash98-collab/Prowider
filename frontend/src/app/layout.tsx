@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Manrope, Montserrat, Onest } from "next/font/google";
 import { Backdrop } from "@/components/layout/Backdrop";
+import { BackendStatusBanner } from "@/components/layout/BackendStatusBanner";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { ToastProvider } from "@/components/layout/ToastProvider";
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ToastProvider>
           <Backdrop />
           <Navbar />
+          <BackendStatusBanner />
           <main className="flex-1 mx-auto w-full max-w-6xl px-6 py-8 sm:px-12 animate-fade-up">{children}</main>
           <Footer />
         </ToastProvider>
